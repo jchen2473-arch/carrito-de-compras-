@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compras - Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Carrito de Compras - Productos de Informática</h1>
+    <div class="topbar-actions">
+      <!-- Selector para cambiar entre Quetzales y Dólares -->
+      <label class="currency-wrap" for="currency">
+        Moneda
+        <select id="currency" aria-label="Seleccionar moneda">
+          <option value="GTQ">Quetzales (GTQ)</option>
+          <option value="USD">Dólares (USD)</option>
+        </select>
+      </label>
+      <!-- Botón que activa/desactiva modo claro/oscuro -->
+      <button id="themeToggle" class="btn ghost" type="button">Modo Oscuro</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <h2>Catálogo</h2>
+      <!-- Aquí JavaScript inyecta las tarjetas de productos -->
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <aside class="cart-panel">
+      <h2>Carrito</h2>
+      <!-- Lista dinámica de productos agregados -->
+      <ul id="cartList" class="cart-list"></ul>
+
+      <div class="cart-summary">
+        <p><strong>Total:</strong> <span id="totalPrice">Q 0.00</span></p>
+      </div>
+
+      <div class="cart-actions">
+        <button id="clearCartBtn" class="btn warn" type="button">Vaciar carrito</button>
+      </div>
+
+      <hr />
+
+      <h3>Validar pago</h3>
+      <!-- Formulario simple de pago para validar datos mínimos -->
+      <form id="paymentForm" novalidate>
+        <label>Nombre en tarjeta
+          <input id="cardName" type="text" placeholder="Ej: Juan Pérez" required />
+        </label>
+        <label>Número de tarjeta
+          <!-- Se restringe a entrada numérica y máximo 16 dígitos -->
+          <input id="cardNumber" type="text" inputmode="numeric" pattern="\d{16}" maxlength="16" placeholder="16 dígitos" required />
+        </label>
+        <div class="row">
+          <label>Expira (MM/AA)
+            <!-- Solo números con autoformato a MM/AA -->
+            <input id="cardExpiry" type="text" inputmode="numeric" pattern="\d{2}/\d{2}" maxlength="5" placeholder="MM/AA" required />
+          </label>
+          <label>CVV
+            <!-- Solo números: entre 3 y 4 dígitos -->
+            <input id="cardCVV" type="password" inputmode="numeric" pattern="\d{3,4}" minlength="3" maxlength="4" placeholder="3 o 4 dígitos" required />
+          </label>
+        </div>
+        <button class="btn primary" type="submit">Validar pago</button>
+        <p id="paymentMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <button id="pdfBtn" class="btn secondary" type="button">Generar recibo PDF</button>
+    </aside>
+  </main>
+
+  <!-- Modal para vista previa de imagen y datos del producto -->
+  <dialog id="previewModal" class="preview-modal">
+    <article class="preview-content">
+      <button id="closePreview" class="close-btn" type="button" aria-label="Cerrar vista previa">X</button>
+      <img id="previewImage" src="" alt="Vista previa del producto" />
+      <h3 id="previewName"></h3>
+      <p id="previewPrice"></p>
+    </article>
+  </dialog>
+
+  <!-- Librería para exportar PDF en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
