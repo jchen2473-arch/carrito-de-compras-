@@ -1,4 +1,4 @@
-/* Datos base de productos (precios en Quetzales) */
+﻿/* Datos base de productos (precios en Quetzales) */
 const products = [
   {
     id: 1,
@@ -14,7 +14,7 @@ const products = [
   },
   {
     id: 3,
-    name: "Teclado Mecánico Red Switch",
+    name: "Teclado MecÃ¡nico Red Switch",
     priceGTQ: 899.5,
     image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80",
   },
@@ -32,7 +32,7 @@ const products = [
   },
   {
     id: 6,
-    name: "Audífonos Gamer 7.1",
+    name: "AudÃ­fonos Gamer 7.1",
     priceGTQ: 499.99,
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
   },
@@ -46,7 +46,7 @@ const state = {
   paymentValidated: false,
 };
 
-/* Referencias rápidas al DOM */
+/* Referencias rÃ¡pidas al DOM */
 const productGrid = document.getElementById("productGrid");
 const cartList = document.getElementById("cartList");
 const totalPrice = document.getElementById("totalPrice");
@@ -65,7 +65,7 @@ const previewName = document.getElementById("previewName");
 const previewPrice = document.getElementById("previewPrice");
 const closePreview = document.getElementById("closePreview");
 
-/* Convierte y formatea precio según moneda seleccionada */
+/* Convierte y formatea precio segÃºn moneda seleccionada */
 function formatPrice(valueGTQ) {
   if (state.currency === "USD") {
     const usdValue = valueGTQ / state.exchangeRate;
@@ -82,7 +82,7 @@ function formatPrice(valueGTQ) {
   }).format(valueGTQ);
 }
 
-/* Renderiza tarjetas de productos en el catálogo */
+/* Renderiza tarjetas de productos en el catÃ¡logo */
 function renderProducts() {
   productGrid.innerHTML = "";
 
@@ -168,7 +168,7 @@ function openPreview(productId) {
   previewModal.showModal();
 }
 
-/* Valida nombre, número, expiración y CVV */
+/* Valida nombre, nÃºmero, expiraciÃ³n y CVV */
 function validatePayment() {
   const name = document.getElementById("cardName").value.trim();
   const numberRaw = document.getElementById("cardNumber").value.replace(/\s+/g, "");
@@ -183,24 +183,24 @@ function validatePayment() {
   return validName && validCard && validExpiry && validCVV;
 }
 
-/* Mientras escribe, permite solo números y recorta a 16 dígitos exactos como máximo */
+/* Mientras escribe, permite solo nÃºmeros y recorta a 16 dÃ­gitos exactos como mÃ¡ximo */
 cardNumberInput.addEventListener("input", () => {
   cardNumberInput.value = cardNumberInput.value.replace(/\D/g, "").slice(0, 16);
 });
 
-/* Expiración: permite solo números y agrega "/" automático para formato MM/AA */
+/* ExpiraciÃ³n: permite solo nÃºmeros y agrega "/" automÃ¡tico para formato MM/AA */
 cardExpiryInput.addEventListener("input", () => {
   const digits = cardExpiryInput.value.replace(/\D/g, "").slice(0, 4);
   cardExpiryInput.value =
     digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 });
 
-/* CVV: permite solo números y restringe longitud a 4 como máximo */
+/* CVV: permite solo nÃºmeros y restringe longitud a 4 como mÃ¡ximo */
 cardCVVInput.addEventListener("input", () => {
   cardCVVInput.value = cardCVVInput.value.replace(/\D/g, "").slice(0, 4);
 });
 
-/* Genera recibo PDF con resumen de carrito y total */
+/* Genera una factura PDF con estilo profesional (encabezado, tabla, totales y pie) */
 function generatePDFReceipt() {
   if (!state.paymentValidated) {
     paymentMessage.textContent = "Primero valida el pago para poder generar el recibo.";
@@ -215,28 +215,134 @@ function generatePDFReceipt() {
   }
 
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 14;
+  const now = new Date();
 
-  doc.setFontSize(16);
-  doc.text("Recibo de compra - Tienda de Informática", 14, 16);
-  doc.setFontSize(11);
-  doc.text(`Fecha: ${new Date().toLocaleString("es-GT")}`, 14, 24);
-  doc.text(`Moneda: ${state.currency}`, 14, 31);
+  /* Datos para encabezado de factura */
+  const customerName = document.getElementById("cardName").value.trim() || "Cliente";
+  const cardNumber = cardNumberInput.value.replace(/\D/g, "");
+  const maskedCard = `**** **** **** ${cardNumber.slice(-4)}`;
+  const invoiceNumber = `FAC-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
 
-  let y = 41;
+  /* Calcula totales: subtotal + IVA + total final */
+  const subtotalGTQ = calculateTotalGTQ();
+  const ivaGTQ = subtotalGTQ * 0.12;
+  const totalGTQ = subtotalGTQ + ivaGTQ;
+
+  /* Banner superior */
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, pageWidth, 34, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(20);
+  doc.text("FACTURA", margin, 14);
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+  doc.text("Tienda de Informatica", margin, 20);
+  doc.text("Ciudad de Guatemala, Guatemala", margin, 25);
+  doc.text("NIT: 1234567-8", margin, 30);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text(`No. ${invoiceNumber}`, pageWidth - margin - 55, 14);
+  doc.setFont("helvetica", "normal");
+  doc.text(`Fecha: ${now.toLocaleDateString("es-GT")}`, pageWidth - margin - 55, 20);
+  doc.text(`Hora: ${now.toLocaleTimeString("es-GT")}`, pageWidth - margin - 55, 25);
+  doc.text(`Moneda: ${state.currency}`, pageWidth - margin - 55, 30);
+
+  /* Bloques de cliente y forma de pago */
+  let y = 43;
+  doc.setTextColor(15, 23, 42);
+  doc.setDrawColor(203, 213, 225);
+  doc.roundedRect(margin, y, pageWidth - margin * 2, 24, 2, 2, "S");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("Facturar a:", margin + 3, y + 7);
+  doc.setFont("helvetica", "normal");
+  doc.text(customerName, margin + 3, y + 13);
+  doc.text(`Tarjeta: ${maskedCard}`, margin + 3, y + 19);
+  doc.text("Metodo: Tarjeta de credito/debito", pageWidth / 2 + 8, y + 13);
+  doc.text("Estado: Pago validado", pageWidth / 2 + 8, y + 19);
+
+  /* Encabezado de tabla */
+  y = 74;
+  doc.setFillColor(14, 165, 233);
+  doc.rect(margin, y, pageWidth - margin * 2, 9, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.text("Producto", margin + 3, y + 6);
+  doc.text("Cant.", 118, y + 6);
+  doc.text("Precio Unit.", 136, y + 6);
+  doc.text("Subtotal", 170, y + 6);
+
+  /* Filas de productos con lineas de separacion y salto de pagina */
+  y += 9;
+  doc.setTextColor(15, 23, 42);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9.5);
+
   state.cart.forEach((item) => {
-    const line = `${item.name} x${item.quantity} - ${formatPrice(item.priceGTQ * item.quantity)}`;
-    doc.text(line, 14, y);
-    y += 8;
+    if (y > pageHeight - 38) {
+      doc.addPage();
+      y = 20;
+      doc.setFillColor(14, 165, 233);
+      doc.rect(margin, y, pageWidth - margin * 2, 9, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.text("Producto", margin + 3, y + 6);
+      doc.text("Cant.", 118, y + 6);
+      doc.text("Precio Unit.", 136, y + 6);
+      doc.text("Subtotal", 170, y + 6);
+      y += 9;
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "normal");
+    }
+
+    const nameLines = doc.splitTextToSize(item.name, 92);
+    const rowHeight = Math.max(8, nameLines.length * 4.5 + 2);
+    const unitPrice = formatPrice(item.priceGTQ);
+    const rowSubtotal = formatPrice(item.priceGTQ * item.quantity);
+
+    doc.text(nameLines, margin + 3, y + 5);
+    doc.text(String(item.quantity), 120, y + 5);
+    doc.text(unitPrice, 136, y + 5);
+    doc.text(rowSubtotal, 170, y + 5);
+    doc.setDrawColor(226, 232, 240);
+    doc.line(margin, y + rowHeight, pageWidth - margin, y + rowHeight);
+    y += rowHeight + 1;
   });
 
-  y += 6;
-  doc.setFontSize(13);
-  doc.text(`Total: ${formatPrice(calculateTotalGTQ())}`, 14, y);
-  doc.save("recibo-compra.pdf");
+  /* Caja de resumen financiero */
+  const summaryTop = Math.min(y + 6, pageHeight - 54);
+  const boxX = pageWidth - margin - 70;
+  doc.setDrawColor(203, 213, 225);
+  doc.roundedRect(boxX, summaryTop, 70, 36, 2, 2, "S");
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+  doc.text("Subtotal:", boxX + 4, summaryTop + 8);
+  doc.text(formatPrice(subtotalGTQ), boxX + 44, summaryTop + 8);
+  doc.text("IVA (12%):", boxX + 4, summaryTop + 16);
+  doc.text(formatPrice(ivaGTQ), boxX + 44, summaryTop + 16);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("Total:", boxX + 4, summaryTop + 28);
+  doc.text(formatPrice(totalGTQ), boxX + 44, summaryTop + 28);
+
+  /* Pie de factura */
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text("Gracias por su compra. Documento generado automaticamente por el sistema.", margin, pageHeight - 12);
+  doc.text("Para soporte: soporte@tiendainfo.com | +502 2222-2222", margin, pageHeight - 7);
+
+  doc.save(`factura-${invoiceNumber}.pdf`);
 }
 
-/* Eventos globales del catálogo y carrito */
+/* Eventos globales del catÃ¡logo y carrito */
 document.addEventListener("click", (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
@@ -264,7 +370,7 @@ currencySelect.addEventListener("change", (event) => {
   renderCart();
 });
 
-/* Vacía carrito completo y reinicia validación */
+/* VacÃ­a carrito completo y reinicia validaciÃ³n */
 clearCartBtn.addEventListener("click", () => {
   state.cart = [];
   state.paymentValidated = false;
@@ -273,7 +379,7 @@ clearCartBtn.addEventListener("click", () => {
   renderCart();
 });
 
-/* Al enviar formulario, valida datos mínimos de pago */
+/* Al enviar formulario, valida datos mÃ­nimos de pago */
 paymentForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -289,13 +395,13 @@ paymentForm.addEventListener("submit", (event) => {
     paymentMessage.className = "message ok";
     state.paymentValidated = true;
   } else {
-    paymentMessage.textContent = "Datos inválidos. Revisa nombre, tarjeta, expiración y CVV.";
+    paymentMessage.textContent = "Datos invÃ¡lidos. Revisa nombre, tarjeta, expiraciÃ³n y CVV.";
     paymentMessage.className = "message error";
     state.paymentValidated = false;
   }
 });
 
-/* Botón de exportación a PDF */
+/* BotÃ³n de exportaciÃ³n a PDF */
 pdfBtn.addEventListener("click", generatePDFReceipt);
 
 /* Cierra modal de vista previa */
@@ -329,7 +435,7 @@ function loadTheme() {
   }
 }
 
-/* Inicialización de la app */
+/* InicializaciÃ³n de la app */
 function init() {
   loadTheme();
   renderProducts();
