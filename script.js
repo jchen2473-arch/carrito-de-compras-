@@ -36,6 +36,66 @@ const products = [
     priceGTQ: 499.99,
     image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
   },
+  {
+    id: 7,
+    name: "Webcam Full HD 1080p",
+    priceGTQ: 429.0,
+    image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 8,
+    name: "Memoria RAM DDR4 16GB",
+    priceGTQ: 679.0,
+    image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 9,
+    name: "Router WiFi 6 Dual Band",
+    priceGTQ: 849.99,
+    image: "https://images.unsplash.com/photo-1647929885318-35f56ac18c4f?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 10,
+    name: "Impresora Multifuncional",
+    priceGTQ: 1299.5,
+    image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 11,
+    name: "Tarjeta Grafica RTX 4060",
+    priceGTQ: 3799.0,
+    image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 12,
+    name: "Disco Duro Externo 2TB",
+    priceGTQ: 749.0,
+    image: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 13,
+    name: "UPS 1200VA",
+    priceGTQ: 1149.0,
+    image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 14,
+    name: "Silla Ergonomica de Oficina",
+    priceGTQ: 1899.0,
+    image: "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 15,
+    name: "Microfono USB Condensador",
+    priceGTQ: 559.0,
+    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=80",
+  },
+  {
+    id: 16,
+    name: "Base Refrigerante para Laptop",
+    priceGTQ: 289.0,
+    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=80",
+  },
 ];
 
 /* Estado global de la tienda */
